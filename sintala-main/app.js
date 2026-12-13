@@ -6841,15 +6841,19 @@ async function saveProfile(form) {
     );
   }
 
-  // Accounts must keep a PUP email address.
-  const emailDomain = next.email.toLowerCase().split('@').pop();
+  // Students keep an @iskolarngbayan.pup.edu.ph address;
+  // Faculty (and Admins in the Faculty workspace) keep an @pup.edu.ph address.
+  const emailLower = next.email.toLowerCase();
 
-  if (
-    emailDomain !== 'pup.edu.ph' &&
-    !emailDomain.endsWith('.pup.edu.ph')
-  ) {
+  if (role === 'student' && !emailLower.endsWith('@iskolarngbayan.pup.edu.ph')) {
     throw new Error(
-      'Invalid email. Please use your PUP email address. Personal email addresses are not allowed.'
+      'Invalid email. Student accounts must use a PUP student email ending in @iskolarngbayan.pup.edu.ph.'
+    );
+  }
+
+  if (role !== 'student' && !emailLower.endsWith('@pup.edu.ph')) {
+    throw new Error(
+      'Invalid email. Faculty and Admin accounts must use a PUP Webmail address ending in @pup.edu.ph. Student emails (@iskolarngbayan.pup.edu.ph) and personal emails are not allowed.'
     );
   }
 

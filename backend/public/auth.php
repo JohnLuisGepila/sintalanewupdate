@@ -28,6 +28,26 @@
             || substr($domain, -strlen(".pup.edu.ph")) === ".pup.edu.ph";
     }
 
+    // HELPER: FACULTY, ADMIN AND SUPER ADMIN EMAILS
+    // Exactly @pup.edu.ph. Student addresses (@iskolarngbayan.pup.edu.ph)
+    // and personal emails are rejected.
+    function isStaffEmail($email) {
+        $email = strtolower(trim((string) $email));
+        return filter_var($email, FILTER_VALIDATE_EMAIL) !== false
+            && substr($email, -strlen("@pup.edu.ph")) === "@pup.edu.ph";
+    }
+
+    // HELPER: STUDENT EMAILS
+    // Exactly @iskolarngbayan.pup.edu.ph.
+    function isStudentEmail($email) {
+        $email = strtolower(trim((string) $email));
+        return filter_var($email, FILTER_VALIDATE_EMAIL) !== false
+            && substr($email, -strlen("@iskolarngbayan.pup.edu.ph")) === "@iskolarngbayan.pup.edu.ph";
+    }
+
+    const STAFF_EMAIL_ERROR = "Invalid email. Faculty and Admin accounts must use a PUP Webmail address ending in @pup.edu.ph. Student emails (@iskolarngbayan.pup.edu.ph) and personal emails are not allowed.";
+    const STUDENT_EMAIL_ERROR = "Invalid email. Student accounts must use a PUP student email ending in @iskolarngbayan.pup.edu.ph.";
+
     // GET REQUESTS
     if ($_SERVER["REQUEST_METHOD"] === "GET") {
         $action = $_GET["action"] ?? "";
@@ -177,7 +197,15 @@
                 // Only PUP accounts may sign in. This runs BEFORE
                 // the database lookup, so personal emails are
                 // rejected without reaching Supabase.
-                if (!isPupEmail($email)) {
+                if (isStudentEmail($email)) {
+                    jsonResponse(
+                        false,
+                        "Student accounts sign in on the Student tab with their Student Number.",
+                        null,
+                        422
+                    );
+                }
+                if (!isStaffEmail($email)) {
                     jsonResponse(
                         false,
                         "Invalid email. Please use your PUP Webmail account (@pup.edu.ph). Personal email addresses are not allowed.",
@@ -1032,7 +1060,7 @@ if ($action === "restore-system-backup") {
         if ($action === "create-user") {
             $creator = requireRole(["super_admin", "admin"]);
             $fullName = trim($input["full_name"] ?? "");
-            $email = trim($input["email"] ?? "");
+            $email = strtolower(trim($input["email"] ?? ""));
             $password = $input["password"] ?? "";
             $role = trim($input["role"] ?? "");
             $department = trim($input["department"] ?? "");
@@ -1046,14 +1074,15 @@ if ($action === "restore-system-backup") {
             if (count(preg_split('/\s+/', trim($fullName))) < 2) {
                 jsonResponse(false, "Please provide at least a first name and last name.", null, 422);
             }
-            if (!isPupEmail($email)) {
-                jsonResponse(false, "Invalid email. Accounts must use a PUP email address (for example, name@pup.edu.ph). Personal email addresses are not allowed.", null, 422);
+            if (!in_array($role, ["admin", "teacher", "student"], true)) {
+                jsonResponse(false, "Invalid account role.", null, 422);
+            }
+            // Faculty and Admins: @pup.edu.ph only. Students: @iskolarngbayan.pup.edu.ph only.
+            if ($role === "student" ? !isStudentEmail($email) : !isStaffEmail($email)) {
+                jsonResponse(false, $role === "student" ? STUDENT_EMAIL_ERROR : STAFF_EMAIL_ERROR, null, 422);
             }
             if (strlen($password) < 8) {
                 jsonResponse(false, "Password must contain at least 8 characters.", null, 422);
-            }
-            if (!in_array($role, ["admin", "teacher", "student"], true)) {
-                jsonResponse(false, "Invalid account role.", null, 422);
             }
             if ($creator["role"] === "admin" && $role !== "student") {
                 jsonResponse(false, "Admins are only allowed to create Student accounts.", null, 403);
@@ -1238,11 +1267,13 @@ if ($action === "update-profile") {
     }
 
     
-    // Accounts must keep a PUP email address.
-    if (!isPupEmail($email)) {
+    // Students keep an @iskolarngbayan.pup.edu.ph address;
+    // Faculty, Admins and the Super Admin keep an @pup.edu.ph address.
+    $isStudentAccount = ($user["role"] ?? "") === "student";
+    if ($isStudentAccount ? !isStudentEmail($email) : !isStaffEmail($email)) {
         jsonResponse(
             false,
-            "Invalid email. Please use your PUP email address. Personal email addresses are not allowed.",
+            $isStudentAccount ? STUDENT_EMAIL_ERROR : STAFF_EMAIL_ERROR,
             null,
             422
         );

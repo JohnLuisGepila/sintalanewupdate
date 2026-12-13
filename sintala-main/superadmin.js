@@ -398,6 +398,9 @@
       role,
       department: String(data.get('department') || '').trim()
     };
+    if (!payload.email.toLowerCase().endsWith('@pup.edu.ph')) {
+      throw new Error('Invalid email. Faculty and Admin accounts must use a PUP Webmail address ending in @pup.edu.ph. Student emails (@iskolarngbayan.pup.edu.ph) and personal emails are not allowed.');
+    }
     if (payload.full_name.split(/\s+/).filter(Boolean).length < 2) throw new Error('Enter at least a first name and a last name.');
     if (payload.password.length < 8) throw new Error('The temporary password must have at least 8 characters.');
     if (role !== 'student' && !payload.department) throw new Error('Department is required.');
