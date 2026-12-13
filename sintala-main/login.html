@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7a0f1a">
+  <title>Sign in | SINTALA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-card" aria-labelledby="loginTitle">
+      <div class="login-aside">
+        <a class="brand brand-light" href="login.html" aria-label="SINTALA"><span class="brand-copy"><strong>SINTALA</strong><small>Guiding Every Iskolar Forward</small></span></a>
+        <div class="login-message"><span class="overline">POLYTECHNIC UNIVERSITY OF THE PHILIPPINES</span><h1>Academic progress.<br><em>With direction.</em></h1><p>An integrated academic monitoring and advising system that connects records, performance, and meaningful support.</p></div>
+        <div class="login-aside-foot"><span>Every record tells a story.<br>Every iskolar deserves a way forward.</span></div>
+      </div>
+      <div class="login-form-side">
+        <div class="login-heading" id="loginHeading"><span class="eyebrow">WELCOME TO SINTALA</span><h2 id="loginTitle">Sign in to your workspace</h2><p>Use a demonstration account to explore the student or faculty workspace.</p></div>
+        <form id="loginForm" novalidate>
+          <fieldset class="field role-field"><legend>Workspace</legend><div class="segmented"><label class="segment"><input type="radio" name="role" value="student" checked><span>Student</span></label><label class="segment"><input type="radio" name="role" value="teacher"><span>Faculty</span></label></div></fieldset>
+          <div class="field" data-role-field="student"><label for="studentNumber">Student Number</label><input id="studentNumber" name="studentNumber" autocomplete="username" placeholder="e.g. 2026-12345-MN-0" required></div>
+          <fieldset class="field birthday-field" data-role-field="student"><legend>Birthday</legend><div class="date-group"><select id="birthMonth" name="birthMonth" autocomplete="bday-month" aria-label="Birthday month" aria-describedby="birthdayMessage" required><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><input id="birthDay" name="birthDay" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="bday-day" placeholder="Day" aria-label="Birthday day" aria-describedby="birthdayMessage" required><input id="birthYear" name="birthYear" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="bday-year" placeholder="Year" aria-label="Birthday year" aria-describedby="birthdayMessage" required></div><p class="msg field-msg" id="birthdayMessage" role="alert"></p></fieldset>
+          <div class="field" data-role-field="teacher" hidden><label for="webmail">PUP Webmail</label><input id="webmail" name="webmail" type="email" autocomplete="username" placeholder="name@pup.edu.ph" required disabled></div>
+          <div class="field"><label for="password">Password</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="togglePassword" class="btn btn-small btn-ghost" aria-label="Show password">Show</button></div><div class="field-aux"><button type="button" class="text-button" id="forgotPassword">Forgot password?</button></div></div>
+          <p class="msg" id="loginMessage" role="alert"></p>
+          <button class="btn btn-primary block" type="submit">Continue to SINTALA <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </form>
+        <section class="recovery" id="recoveryView" aria-labelledby="recoveryTitle" hidden>
+          <div class="login-heading"><span class="eyebrow" id="recoveryEyebrow">ACCOUNT RECOVERY</span><h2 id="recoveryTitle" tabindex="-1">Reset your password</h2><p id="recoveryIntro"></p></div>
+          <div class="notice-box" id="recoveryUnavailable" hidden><b>Recovery is not connected in this demonstration</b><p>This workspace has no recovery service, so verification messages cannot be sent from here. For a real account, contact your university’s account administrator.</p></div>
+          <form id="recoveryRequestForm" novalidate>
+            <div class="field"><label for="recoveryIdentifier" id="recoveryIdentifierLabel">Student Number</label><input id="recoveryIdentifier" name="identifier" autocomplete="username" required></div>
+            <p class="msg" id="recoveryMessage" role="alert"></p>
+            <button class="btn btn-primary block" type="submit" id="recoverySubmit"><span>Send verification</span> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          </form>
+          <div class="notice-box" id="recoverySent" role="status" tabindex="-1" hidden><b>Verification requested</b><p id="recoverySentText"></p></div>
+          <form id="recoveryResetForm" novalidate hidden>
+            <div class="field"><label for="recoveryCode">Verification code</label><input id="recoveryCode" name="code" autocomplete="one-time-code" inputmode="numeric" required></div>
+            <div class="field"><label for="recoveryNew">New password</label><input id="recoveryNew" name="newPassword" type="password" autocomplete="new-password" minlength="8" aria-describedby="recoveryNewHint" required><small class="field-hint" id="recoveryNewHint">At least 8 characters.</small></div>
+            <div class="field"><label for="recoveryConfirm">Confirm new password</label><input id="recoveryConfirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+            <p class="msg" id="recoveryResetMessage" role="alert"></p>
+            <button class="btn btn-primary block" type="submit" id="recoveryResetSubmit"><span>Update password</span> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            <button class="text-button recovery-link" type="button" id="recoveryRestart">Request a new code</button>
+          </form>
+          <div class="notice-box is-success" id="recoveryDone" role="status" tabindex="-1" hidden><b>Password updated</b><p>Your password has been changed. Sign in with your new password.</p></div>
+          <button class="btn btn-primary block" type="button" id="recoveryReturn" hidden><span>Return to sign in</span> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <button class="text-button recovery-link" type="button" id="recoveryBack"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Back to sign in</button>
+        </section>
+      </div>
+    </section>
+    <p class="login-footnote">SINTALA · An Integrated Academic Monitoring and Advising System for the Polytechnic University of the Philippines</p>
+  </main>
+  <script src="data.js"></script>
+  <script src="storage.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

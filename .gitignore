@@ -1,0 +1,21 @@
+# ---- Secrets: never upload ----
+# The real Supabase settings (secret key). Teammates copy
+# backend/config/supabase.example.php to make their own.
+backend/config/supabase.php
+**/config/supabase.php
+
+# ---- Old copies and backups ----
+backend_backup_before_feature10/
+*.bak
+*.orig
+*.zip
+
+# ---- Logs ----
+*.log
+
+# ---- Editor and system files ----
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

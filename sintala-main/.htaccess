@@ -1,0 +1,7 @@
+# SINTALA: always check for the newest version of pages, scripts and styles.
+# Unchanged files still load quickly (the server answers "304 Not Modified").
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

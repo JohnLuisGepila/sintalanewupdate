@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7a0f1a">
+  <meta name="description" content="SINTALA is an integrated academic monitoring and advising system of the Polytechnic University of the Philippines.">
+  <title>SINTALA | Academic Monitoring and Advising</title>
+  <script>
+  (function () {
+    var ok = false;
+    try { ok = !!sessionStorage.getItem('sintalaRole'); } catch (_) {}
+    if (!ok) { try { ok = !!JSON.parse(localStorage.getItem('sintala-fallback-session') || '{}').sintalaRole; } catch (_) {} }
+    if (!ok) window.location.replace('login.html');
+  })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+  <div class="app" id="appShell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="index.html" data-action="navigate" data-page="Dashboard" aria-label="Go to the SINTALA dashboard">
+        <span class="brand-copy"><strong>SINTALA</strong><small>Guiding Every Iskolar Forward</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-bottom">
+        <button class="logout" data-action="logout" type="button"><span class="nav-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span>Sign out</span></button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="search-box">
+          <label class="global-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="globalSearch" type="search" placeholder="Search subjects, records, or announcements..." aria-label="Search your workspace" autocomplete="off" aria-controls="searchResults"><kbd class="search-hint" id="searchHint" hidden></kbd></label>
+          <div class="search-results" id="searchResults" hidden></div>
+        </div>
+        <div class="topbar-tools">
+          <button class="bell" type="button" data-action="navigate" data-page="Alerts" aria-label="Open notifications"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i id="bellCount" hidden>0</i></button>
+          <button class="who-btn" type="button" data-action="navigate" data-page="Profile" aria-label="Open profile and settings"><span class="avatar" id="avatar">J</span></button>
+        </div>
+      </header>
+      <div class="content" id="content" tabindex="-1" role="region" aria-label="Main content"></div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

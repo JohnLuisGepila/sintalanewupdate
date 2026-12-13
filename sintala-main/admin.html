@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Workspace | SINTALA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="app admin-app" id="appShell" data-roles="admin" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="admin.html"><span class="brand-copy"><strong>SINTALA</strong><small>Guiding Every Iskolar Forward</small></span></a>
+      <div class="admin-label">ADMIN WORKSPACE</div>
+      <nav class="nav" id="adminNav"></nav>
+      <div class="sidebar-bottom">
+        <button class="logout" id="exitDemo"><span class="nav-icon">↪</span><span>Sign out</span></button>
+      </div>
+    </aside>
+    <main class="main"> 
+      <header class="topbar">
+        <div class="search-box">
+          <label class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Search students, subjects, records..." type="search"></label>
+        </div>
+        <div class="topbar-tools">
+          <label class="workspace-label" hidden>Workspace <select id="workspace"><option value="admin">Admin</option><option value="faculty">Faculty</option></select></label>
+          <button class="bell" id="notifications" aria-label="Notifications">♧</button>
+          <span class="avatar">JD</span>
+        </div>
+      </header>
+      <div class="content admin-content" id="adminContent" tabindex="-1"></div>
+    </main>
+  </div>
+  <div class="admin-toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="guard.js"></script><script src="admin.js"></script>
+</body>
+</html>

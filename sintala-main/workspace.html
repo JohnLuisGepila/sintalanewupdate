@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7a0f1a">
+  <title>Choose a workspace | SINTALA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+  <style>
+    .ws-choices { display: grid; gap: 12px; }
+    .ws-choice { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
+    .ws-choice:hover, .ws-choice:focus-visible { border-color: var(--brand); background: var(--surface-subtle); }
+    .ws-choice:disabled { cursor: wait; opacity: 0.6; }
+    .ws-icon { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); font-size: 20px; }
+    .ws-choice b { display: block; font-size: var(--text-sm); font-weight: 800; }
+    .ws-choice small { display: block; margin-top: 4px; color: var(--ink-secondary); font-size: var(--text-xs); line-height: 1.5; }
+    .ws-arrow { margin-left: auto; color: var(--brand); font-size: 18px; }
+    .ws-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
+  </style>
+</head>
+<body class="login-page">
+  <main class="login-shell" id="appShell" data-roles="admin" hidden>
+    <section class="login-card" aria-labelledby="chooseTitle">
+      <div class="login-aside">
+        <a class="brand brand-light" href="workspace.html" aria-label="SINTALA"><span class="brand-copy"><strong>SINTALA</strong><small>Guiding Every Iskolar Forward</small></span></a>
+        <div class="login-message"><span class="overline">POLYTECHNIC UNIVERSITY OF THE PHILIPPINES</span><h1>One account.<br><em>Two workspaces.</em></h1><p>Your account has Admin and Faculty access. Open one workspace at a time.</p></div>
+        <div class="login-aside-foot"><span>Every record tells a story.<br>Every iskolar deserves a way forward.</span></div>
+      </div>
+      <div class="login-form-side">
+        <div class="login-heading"><span class="eyebrow" id="chooseWelcome">WELCOME BACK</span><h2 id="chooseTitle">Choose a workspace</h2><p>You can switch later with the button above Sign out.</p></div>
+        <div class="ws-choices">
+          <button type="button" class="ws-choice" data-workspace="admin">
+            <span class="ws-icon" aria-hidden="true">⚙</span>
+            <span><b>Admin workspace</b><small>Student accounts, student monitoring, subjects and program curricula</small></span>
+            <span class="ws-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="ws-choice" data-workspace="faculty">
+            <span class="ws-icon" aria-hidden="true">▤</span>
+            <span><b>Faculty workspace</b><small>Your classes, class record, advising, appointments, profile and password</small></span>
+            <span class="ws-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="msg" id="chooseMessage" role="alert"></p>
+        <div class="ws-foot"><span></span><button type="button" class="text-button" id="chooseSignOut">Sign out</button></div>
+      </div>
+    </section>
+    <p class="login-footnote">SINTALA · An Integrated Academic Monitoring and Advising System for the Polytechnic University of the Philippines</p>
+  </main>
+  <script src="guard.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const shell = document.getElementById('appShell');
+      const message = document.getElementById('chooseMessage');
+
+      // Runs once the page guard has confirmed the signed-in Admin.
+      function ready() {
+        const user = window.sintalaUser || {};
+
+        // Admin-only accounts have just one workspace.
+        if (!user.is_faculty) {
+          try { sessionStorage.setItem('sintalaWorkspace', 'admin'); } catch (_) {}
+          window.location.replace('admin.html');
+          return;
+        }
+
+        const firstName = String(user.full_name || '').trim().split(/\s+/)[0];
+        if (firstName) document.getElementById('chooseWelcome').textContent = 'WELCOME BACK, ' + firstName.toUpperCase();
+      }
+
+      if (!shell.hidden) ready();
+      else new MutationObserver((_, observer) => {
+        if (!shell.hidden) { observer.disconnect(); ready(); }
+      }).observe(shell, { attributes: true, attributeFilter: ['hidden'] });
+
+      document.querySelectorAll('[data-workspace]').forEach(button => {
+        button.addEventListener('click', () => {
+          const workspace = button.dataset.workspace;
+          try { sessionStorage.setItem('sintalaWorkspace', workspace); } catch (_) {}
+          window.location.href = workspace === 'faculty' ? 'index.html' : 'admin.html';
+        });
+      });
+
+      document.getElementById('chooseSignOut').addEventListener('click', async () => {
+        message.textContent = '';
+        const ok = await window.sintalaSignOut();
+        if (!ok) message.textContent = 'Sign out failed. Please try again.';
+      });
+    })();
+  </script>
+</body>
+</html>
